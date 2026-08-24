@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0ea5e9">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Matrix Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top App Bar -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-badge">⚡</div>
+      <div>
+        <h1>AcademiaMatrix</h1>
+        <p class="subtitle">Semester Grade & Performance Ledger</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-outline" id="addSubjectBtn">+ Add Subject</button>
+      <button class="btn btn-primary" id="saveDataBtn">💾 Save Data</button>
+      <button class="btn btn-subtle" id="exportBtn" title="Export as JSON">⭳ Export</button>
+    </div>
+  </header>
+
+  <!-- Summary Dashboard Banner -->
+  <section class="metrics-grid">
+    <div class="metric-card">
+      <span class="metric-title">Enrolled Subjects</span>
+      <span class="metric-value" id="totalSubjects">0</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-title">Overall Score</span>
+      <span class="metric-value" id="overallAverage">0.0%</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-title">Passing Rate</span>
+      <span class="metric-value" id="passingRate">100%</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-title">Keyboard Mode</span>
+      <span class="metric-pill">Enter/Tab Enabled ↵</span>
+    </div>
+  </section>
+
+  <!-- Main Ledger Cards Container -->
+  <main class="container" id="subjectContainer">
+    <!-- Rendered dynamically by app.js -->
+  </main>
+
+  <!-- Modal for Adding New Subject -->
+  <dialog id="subjectModal" class="modal">
+    <form method="dialog" id="modalForm">
+      <div class="modal-header">
+        <h3>Add New Course Subject</h3>
+        <button type="button" class="close-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="subCode">Subject Code</label>
+        <input type="text" id="subCode" placeholder="e.g., CS301" required />
+
+        <label for="subName">Subject Name</label>
+        <input type="text" id="subName" placeholder="e.g., Database Management Systems" required />
+
+        <label for="subCredits">Credits</label>
+        <input type="number" id="subCredits" min="1" max="10" value="4" required />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Subject</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Data saved successfully!</div>
+
+  <script src="app.js"></script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('Service Worker Registered successfully:', reg.scope))
+        .catch((err) => console.error('Service Worker registration failed:', err));
+    });
+  }
+</script>
+</body>
+</html>
